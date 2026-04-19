@@ -1,0 +1,16 @@
+{
+  "name": "football-automated-platform",
+  "version": "1.0.0",
+  "description": "Unified entry point for Football Match Notification Platform",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix frontend && npm install --prefix whatsapp-bot",
+    "dev": "concurrently -n \"BACKEND,FRONTEND,BOT\" -c \"magenta,blue,green\" \"npm run dev:backend\" \"npm run dev:frontend\" \"npm run dev:bot\"",
+    "dev:backend": "cd backend && .\\venv\\Scripts\\python -m uvicorn app.main:app --reload --port 8001",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:bot": "cd whatsapp-bot && node index.js",
+    "backend:test": "cd backend && .\\venv\\Scripts\\python -c \"from app.services.football_data import football_client; print(football_client.fetch_live_matches())\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
